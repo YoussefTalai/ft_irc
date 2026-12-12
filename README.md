@@ -16,6 +16,14 @@ An **IRC server** written in C++98 that real IRC clients can connect to. All cli
 - Channel modes (invite-only, topic lock, key, operator, user limit)
 - **Bonus:** a bot client (`bonus/bot.cpp`)
 
+## How it works
+
+- `Server` opens a listening TCP socket and watches all client sockets with `poll()` in non-blocking mode.
+- Incoming bytes are buffered per `Client` until a full line (`\r\n`) arrives, then parsed (`parsing.cpp`) into a command and its parameters.
+- A client must pass `PASS` → `NICK` → `USER` (`authentication.cpp`) before using other commands.
+- `Channel` keeps its members, operators, topic and modes; `Commands.cpp` and `mode.cpp` implement the commands and reply with standard IRC numerics.
+- The bonus bot connects like a normal client and answers messages.
+
 ## Build & run
 
 ```bash
